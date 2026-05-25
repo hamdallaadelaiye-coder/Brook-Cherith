@@ -846,7 +846,6 @@ h4 { font-size: 1.1rem; }
   overflow: hidden;
   border: 1.5px solid var(--border);
   transition: var(--transition);
-  group: true;
 }
 
 .doctor-card:hover {
