@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Brook Cherith Hospital Laboratory — Fast, accurate diagnostic tests including blood tests, malaria, pregnancy, HIV, and more. Walk-in welcome." />
+  <title>Laboratory Services | Brook Cherith Women &amp; Children Hospital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏥</text></svg>" />
+
+  <style>
+    /* Lab page extras */
+    .lab-hero-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: 64px;
+      box-shadow: var(--shadow);
+    }
+
+    .lab-stat-item {
+      background: var(--white);
+      padding: 28px 24px;
+      text-align: center;
+      transition: var(--transition);
+    }
+
+    .lab-stat-item:hover { background: var(--primary-xlight); }
+
+    .lab-stat-icon { font-size: 1.8rem; margin-bottom: 10px; }
+    .lab-stat-num { font-size: 1.8rem; font-weight: 800; color: var(--primary); font-family: 'Poppins', sans-serif; line-height: 1; }
+    .lab-stat-label { font-size: 0.78rem; color: var(--text-muted); margin-top: 6px; }
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0;
+      position: relative;
+      margin-bottom: 64px;
+    }
+
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      top: 36px;
+      left: 10%;
+      right: 10%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      z-index: 0;
+    }
+
+    .process-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      text-align: center;
+      padding: 0 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .process-step-num {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 3px solid var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      box-shadow: var(--shadow);
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
+
+    .process-step:hover .process-step-num {
+      background: var(--primary);
+      color: var(--white);
+      transform: scale(1.1);
+    }
+
+    .process-step h5 { font-size: 0.9rem; color: var(--dark); }
+    .process-step p { font-size: 0.78rem; color: var(--text-muted); line-height: 1.5; }
+
+    .lab-cta-banner {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      border-radius: var(--radius-lg);
+      padding: 56px 48px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 32px;
+      align-items: center;
+      margin-top: 64px;
+    }
+
+    .lab-cta-banner h3 { color: var(--white); font-size: 1.6rem; margin-bottom: 8px; }
+    .lab-cta-banner p { color: rgba(255,255,255,0.8); max-width: 480px; }
+
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+    }
+
+    .package-card {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1.5px solid var(--border);
+      transition: var(--transition);
+    }
+
+    .package-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary-light);
+    }
+
+    .package-card.featured { border-color: var(--primary); position: relative; }
+    .package-card.featured::before {
+      content: 'POPULAR';
+      position: absolute;
+      top: 20px;
+      right: -28px;
+      background: var(--accent);
+      color: var(--white);
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 5px 36px;
+      transform: rotate(45deg);
+      letter-spacing: 1px;
+    }
+
+    .package-header {
+      padding: 28px 28px 20px;
+      text-align: center;
+    }
+
+    .package-icon { font-size: 2.5rem; margin-bottom: 12px; }
+    .package-name { font-size: 1.1rem; font-weight: 700; color: var(--dark); margin-bottom: 8px; }
+    .package-desc { font-size: 0.82rem; color: var(--text-muted); }
+
+    .package-tests {
+      padding: 0 28px 24px;
+      list-style: none;
+    }
+
+    .package-tests li {
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .package-tests li:last-child { border-bottom: none; }
+    .package-tests li i { color: var(--success); }
+
+    .package-footer {
+      padding: 20px 28px;
+      background: var(--bg-section);
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .lab-hero-bar { grid-template-columns: repeat(2, 1fr); }
+      .process-steps { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+      .process-steps::before { display: none; }
+      .packages-grid { grid-template-columns: 1fr 1fr; }
+      .lab-cta-banner { grid-template-columns: 1fr; text-align: center; }
+    }
+
+    @media (max-width: 600px) {
+      .lab-hero-bar { grid-template-columns: repeat(2, 1fr); }
+      .process-steps { grid-template-columns: repeat(2, 1fr); }
+      .packages-grid { grid-template-columns: 1fr; }
+      .lab-tests-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    <span><i class="fas fa-phone-alt"></i> Emergency: <a href="tel:08054435389">0805 443 5389</a></span>
+    <span><i class="fas fa-clock"></i> Open 24/7 — Emergency services always available</span>
+    <span><i class="fas fa-map-marker-alt"></i> Wusasa, Zaria</span>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="navbar-inner">
+        <a href="index.html" class="navbar-logo">
+          <div class="logo-icon"><i class="fas fa-heartbeat"></i></div>
+          <div class="logo-text"><strong>Brook Cherith</strong><span>Women &amp; Children Hospital</span></div>
+        </a>
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="index.html#about" class="nav-link">About</a></li>
+          <li><a href="index.html#services" class="nav-link">Services</a></li>
+          <li><a href="doctors.html" class="nav-link">Doctors</a></li>
+          <li><a href="laboratory.html" class="nav-link active">Laboratory</a></li>
+          <li><a href="blood-donation.html" class="nav-link">Blood Donation</a></li>
+          <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+        </ul>
+        <div class="navbar-actions">
+          <a href="tel:08054435389" class="nav-phone"><i class="fas fa-phone-alt"></i> 0805 443 5389</a>
+          <a href="index.html#appointment" class="btn btn-primary btn-sm"><i class="fas fa-calendar-plus"></i> Book Appointment</a>
+        </div>
+        <button class="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu">
+    <ul>
+      <li><a href="index.html" class="nav-link"><i class="fas fa-home" style="width:20px;color:var(--primary)"></i> Home</a></li>
+      <li><a href="index.html#about" class="nav-link"><i class="fas fa-hospital" style="width:20px;color:var(--primary)"></i> About Us</a></li>
+      <li><a href="index.html#services" class="nav-link"><i class="fas fa-stethoscope" style="width:20px;color:var(--primary)"></i> Services</a></li>
+      <li><a href="doctors.html" class="nav-link"><i class="fas fa-user-md" style="width:20px;color:var(--primary)"></i> Our Doctors</a></li>
+      <li><a href="laboratory.html" class="nav-link"><i class="fas fa-flask" style="width:20px;color:var(--primary)"></i> Laboratory</a></li>
+      <li><a href="blood-donation.html" class="nav-link"><i class="fas fa-tint" style="width:20px;color:var(--red)"></i> Blood Donation</a></li>
+      <li><a href="index.html#contact" class="nav-link"><i class="fas fa-phone" style="width:20px;color:var(--primary)"></i> Contact Us</a></li>
+    </ul>
+    <div class="mobile-menu-footer">
+      <a href="index.html#appointment" class="btn btn-primary" style="width:100%;justify-content:center;"><i class="fas fa-calendar-plus"></i> Book Appointment</a>
+    </div>
+  </div>
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="container">
+      <div class="page-header-content">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <i class="fas fa-chevron-right"></i>
+          <span>Laboratory Services</span>
+        </nav>
+        <h1><i class="fas fa-microscope" style="font-size:0.85em;margin-right:12px;" aria-hidden="true"></i>Laboratory &amp; Diagnostics</h1>
+        <p>Fast, accurate, and affordable diagnostic testing — helping us give you the right diagnosis and the best care.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Lab Content -->
+  <section class="section">
+    <div class="container">
+
+      <!-- Stats Bar -->
+      <div class="lab-hero-bar animate-on-scroll">
+        <div class="lab-stat-item">
+          <div class="lab-stat-icon">🧪</div>
+          <div class="lab-stat-num"><span data-count="50">0</span>+</div>
+          <div class="lab-stat-label">Tests Available</div>
+        </div>
+        <div class="lab-stat-item">
+          <div class="lab-stat-icon">⏱️</div>
+          <div class="lab-stat-num">Same Day</div>
+          <div class="lab-stat-label">Most Results</div>
+        </div>
+        <div class="lab-stat-item">
+          <div class="lab-stat-icon">🏆</div>
+          <div class="lab-stat-num">99%</div>
+          <div class="lab-stat-label">Accuracy Rate</div>
+        </div>
+        <div class="lab-stat-item">
+          <div class="lab-stat-icon">📋</div>
+          <div class="lab-stat-num"><span data-count="15000">0</span>+</div>
+          <div class="lab-stat-label">Tests Completed</div>
+        </div>
+      </div>
+
+      <!-- Section Header -->
+      <div class="section-header animate-on-scroll">
+        <span class="section-tag"><i class="fas fa-flask"></i> Test Categories</span>
+        <h2>Comprehensive Laboratory Tests</h2>
+        <div class="divider"></div>
+        <p>Our modern laboratory offers a wide range of diagnostic tests with rapid turnaround times and reliable accuracy.</p>
+      </div>
+
+      <!-- Tests Grid -->
+      <div class="lab-tests-grid">
+
+        <!-- Blood Tests -->
+        <div class="lab-test-card animate-on-scroll">
+          <div class="lab-test-header">
+            <div class="lab-test-icon">🩸</div>
+            <div>
+              <h4>Haematology &amp; Blood Tests</h4>
+              <span>Complete blood count and related tests</span>
+            </div>
+          </div>
+          <div class="lab-test-body">
+            <div class="lab-test-item"><span>Full Blood Count (FBC)</span><span class="lab-turnaround">2–4 hrs</span></div>
+            <div class="lab-test-item"><span>Blood Group &amp; Genotype</span><span class="lab-turnaround">1 hr</span></div>
+            <div class="lab-test-item"><span>ESR (Erythrocyte Sedimentation Rate)</span><span class="lab-turnaround">2 hrs</span></div>
+            <div class="lab-test-item"><span>Clotting / Coagulation Profile</span><span class="lab-turnaround">3–6 hrs</span></div>
+            <div class="lab-test-item"><span>Peripheral Blood Film</span><span class="lab-turnaround">Same day</span></div>
+            <div class="lab-test-item"><span>Haemoglobin Electrophoresis</span><span class="lab-turnaround">1–2 days</span></div>
+          </div>
+        </div>
+
+        <!-- Infection Tests -->
+        <div class="lab-test-card animate-on-scroll">
+          <div class="lab-test-header" style="background:linear-gradient(135deg,#FFEBEE,#FCE4EC);">
+            <div class="lab-test-icon">🦠</div>
+            <div>
+              <h4>Infection &amp; Serology Tests</h4>
+              <span>Rapid and ELISA-based tests</span>
+            </div>
+          </div>
+          <div class="lab-test-body">
+            <div class="lab-test-item"><span>Malaria Rapid Test (RDT)</span><span class="lab-turnaround">30 min</span></div>
+            <div class="lab-test-item"><span>Malaria Microscopy (MPS)</span><span class="lab-turnaround">1–2 hrs</span></div>
+            <div class="lab-test-item"><span>HIV 1 &amp; 2 Test (Screening)</span><span class="lab-turnaround">30 min</span></div>
+            <div class="lab-test-item"><span>Hepatitis B Surface Antigen</span><span class="lab-turnaround">1 hr</span></div>
+            <div class="lab-test-item"><span>Hepatitis C Antibody</span><span class="lab-turnaround">1 hr</span></div>
+            <div class="lab-test-item"><span>Typhoid (Widal &amp; Culture)</span><span class="lab-turnaround">Same day</span></div>
+            <div class="lab-test-item"><span>STI Panel (Syphilis, Gonorrhoea)</span><span class="lab-turnaround">Same day</span></div>
+          </div>
+        </div>
+
+        <!-- Maternity / Pregnancy -->
+        <div class="lab-test-card animate-on-scroll">
+          <div class="lab-test-header" style="background:linear-gradient(135deg,#FCE4EC,#F3E5F5);">
+            <div class="lab-test-icon">🤱</div>
+            <div>
+              <h4>Maternity &amp; Pregnancy Tests</h4>
+              <span>Antenatal and reproductive diagnostics</span>
+            </div>
+          </div>
+          <div class="lab-test-body">
+            <div class="lab-test-item"><span>Pregnancy Test (Urine hCG)</span><span class="lab-turnaround">15 min</span></div>
+            <div class="lab-test-item"><span>Serum hCG (Quantitative)</span><span class="lab-turnaround">2–4 hrs</span></div>
+            <div class="lab-test-item"><span>Antenatal Screening Panel</span><span class="lab-turnaround">Same day</span></div>
+            <div class="lab-test-item"><span>Pap Smear (Cervical Cytology)</span><span class="lab-turnaround">3–5 days</span></div>
+            <div class="lab-test-item"><span>Hormonal Profile (FSH, LH, Estradiol)</span><span class="lab-turnaround">1–2 days</span></div>
+            <div class="lab-test-item"><span>Group B Streptococcus Screen</span><span class="lab-turnaround">2–3 days</span></div>
+          </div>
+        </div>
+
+        <!-- Chemistry / Metabolic -->
+        <div class="lab-test-card animate-on-scroll">
+          <div class="lab-test-header" style="background:linear-gradient(135deg,#E0F2F1,#E8F5E9);">
+            <div class="lab-test-icon">⚗️</div>
+            <div>
+              <h4>Clinical Chemistry</h4>
+              <span>Metabolic and organ function tests</span>
+            </div>
+          </div>
+          <div class="lab-test-body">
+            <div class="lab-test-item"><span>Fasting Blood Sugar (FBS)</span><span class="lab-turnaround">1 hr</span></div>
+            <div class="lab-test-item"><span>Random Blood Sugar</span><span class="lab-turnaround">30 min</span></div>
+            <div class="lab-test-item"><span>HbA1c (3-month sugar)</span><span class="lab-turnaround">Same day</span></div>
+            <div class="lab-test-item"><span>Liver Function Test (LFTs)</span><span class="lab-turnaround">Same day</span></div>
+            <div class="lab-test-item"><span>Kidney Function Test (KFTs)</span><span class="lab-turnaround">Same day</span></div>
+            <div class="lab-test-item"><span>Lipid Profile (Cholesterol)</span><span class="lab-turnaround">Same day</span></div>
+            <div class="lab-test-item"><span>Thyroid Function Tests</span><span class="lab-turnaround">1–2 days</span></div>
+          </div>
+        </div>
+
+        <!-- Urine / Stool -->
+        <div class="lab-test-card animate-on-scroll">
+          <div class="lab-test-header" style="background:linear-gradient(135deg,#FFF8E1,#FFF3E0);">
+            <div class="lab-test-icon">🔬</div>
+            <div>
+              <h4>Urine &amp; Stool Analysis</h4>
+              <span>Routine and microscopy tests</span>
+            </div>
+          </div>
+          <div class="lab-test-body">
+            <div class="lab-test-item"><span>Urinalysis (Routine &amp; Microscopy)</span><span class="lab-turnaround">1 hr</span></div>
+            <div class="lab-test-item"><span>Urine Culture &amp; Sensitivity</span><span class="lab-turnaround">2–3 days</span></div>
+            <div class="lab-test-item"><span>Stool Microscopy / Ova &amp; Cysts</span><span class="lab-turnaround">Same day</span></div>
+            <div class="lab-test-item"><span>Stool Culture</span><span class="lab-turnaround">2–3 days</span></div>
+            <div class="lab-test-item"><span>Occult Blood in Stool</span><span class="lab-turnaround">Same day</span></div>
+          </div>
+        </div>
+
+        <!-- Paediatric Tests -->
+        <div class="lab-test-card animate-on-scroll">
+          <div class="lab-test-header" style="background:linear-gradient(135deg,#E8EAF6,#E3F2FD);">
+            <div class="lab-test-icon">👶</div>
+            <div>
+              <h4>Paediatric &amp; Neonatal Tests</h4>
+              <span>Specialised tests for children</span>
+            </div>
+          </div>
+          <div class="lab-test-body">
+            <div class="lab-test-item"><span>Neonatal Bilirubin (Jaundice)</span><span class="lab-turnaround">1–2 hrs</span></div>
+            <div class="lab-test-item"><span>Serum Electrolytes &amp; pH</span><span class="lab-turnaround">Same day</span></div>
+            <div class="lab-test-item"><span>TORCH Panel (Congenital Infections)</span><span class="lab-turnaround">2–3 days</span></div>
+            <div class="lab-test-item"><span>Newborn Screening Panel</span><span class="lab-turnaround">1–3 days</span></div>
+            <div class="lab-test-item"><span>CSF Analysis</span><span class="lab-turnaround">Same day</span></div>
+            <div class="lab-test-item"><span>Blood Culture (Sepsis Screen)</span><span class="lab-turnaround">2–5 days</span></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- How It Works -->
+      <div class="section-header animate-on-scroll" style="margin-top:80px;">
+        <span class="section-tag"><i class="fas fa-list-ol"></i> Process</span>
+        <h2>How to Get Your Lab Test Done</h2>
+        <div class="divider"></div>
+        <p>Simple, fast, and stress-free — getting a lab test at Brook Cherith takes just a few steps.</p>
+      </div>
+
+      <div class="process-steps animate-on-scroll">
+        <div class="process-step">
+          <div class="process-step-num"><i class="fas fa-sign-in-alt"></i></div>
+          <h5>Walk In or Book</h5>
+          <p>Visit us directly or call ahead to book your lab test</p>
+        </div>
+        <div class="process-step">
+          <div class="process-step-num"><i class="fas fa-clipboard-list"></i></div>
+          <h5>Register</h5>
+          <p>Provide your details at the lab reception</p>
+        </div>
+        <div class="process-step">
+          <div class="process-step-num"><i class="fas fa-syringe"></i></div>
+          <h5>Sample Collection</h5>
+          <p>A trained phlebotomist collects your sample safely</p>
+        </div>
+        <div class="process-step">
+          <div class="process-step-num"><i class="fas fa-microscope"></i></div>
+          <h5>Processing</h5>
+          <p>Samples are processed in our modern equipment</p>
+        </div>
+        <div class="process-step">
+          <div class="process-step-num"><i class="fas fa-file-medical"></i></div>
+          <h5>Receive Results</h5>
+          <p>Collect results in person or get them by phone/email</p>
+        </div>
+      </div>
+
+      <!-- Test Packages -->
+      <div class="section-header animate-on-scroll">
+        <span class="section-tag"><i class="fas fa-boxes"></i> Packages</span>
+        <h2>Diagnostic Health Packages</h2>
+        <div class="divider"></div>
+        <p>Bundled test packages designed to give you a comprehensive picture of your health at an affordable price.</p>
+      </div>
+
+      <div class="packages-grid">
+        <div class="package-card animate-on-scroll">
+          <div class="package-header" style="background:linear-gradient(135deg,#E3F2FD,#E8EAF6);">
+            <div class="package-icon">🧬</div>
+            <div class="package-name">Basic Health Screen</div>
+            <div class="package-desc">Essential tests for routine check-up</div>
+          </div>
+          <ul class="package-tests">
+            <li><i class="fas fa-check-circle"></i> Full Blood Count</li>
+            <li><i class="fas fa-check-circle"></i> Blood Group &amp; Genotype</li>
+            <li><i class="fas fa-check-circle"></i> Random Blood Sugar</li>
+            <li><i class="fas fa-check-circle"></i> Urinalysis</li>
+            <li><i class="fas fa-check-circle"></i> HIV Screening</li>
+            <li><i class="fas fa-check-circle"></i> Malaria Test</li>
+          </ul>
+          <div class="package-footer">
+            <a href="index.html#appointment" class="btn btn-primary btn-sm" style="width:100%;justify-content:center;">
+              <i class="fas fa-calendar-plus"></i> Book This Package
+            </a>
+          </div>
+        </div>
+
+        <div class="package-card featured animate-on-scroll">
+          <div class="package-header" style="background:linear-gradient(135deg,#FCE4EC,#F3E5F5);">
+            <div class="package-icon">🤰</div>
+            <div class="package-name">Antenatal Package</div>
+            <div class="package-desc">Complete pregnancy health check</div>
+          </div>
+          <ul class="package-tests">
+            <li><i class="fas fa-check-circle"></i> Full Blood Count</li>
+            <li><i class="fas fa-check-circle"></i> Blood Group, Genotype, Rhesus</li>
+            <li><i class="fas fa-check-circle"></i> HIV &amp; Hepatitis B Screening</li>
+            <li><i class="fas fa-check-circle"></i> Syphilis (VDRL)</li>
+            <li><i class="fas fa-check-circle"></i> Urinalysis &amp; Culture</li>
+            <li><i class="fas fa-check-circle"></i> Blood Sugar</li>
+            <li><i class="fas fa-check-circle"></i> Malaria Screening</li>
+            <li><i class="fas fa-check-circle"></i> Thyroid Screen (TSH)</li>
+          </ul>
+          <div class="package-footer" style="background:var(--primary-xlight);">
+            <a href="index.html#appointment" class="btn btn-primary btn-sm" style="width:100%;justify-content:center;">
+              <i class="fas fa-calendar-plus"></i> Book This Package
+            </a>
+          </div>
+        </div>
+
+        <div class="package-card animate-on-scroll">
+          <div class="package-header" style="background:linear-gradient(135deg,#E8F5E9,#E0F2F1);">
+            <div class="package-icon">👶</div>
+            <div class="package-name">Child Wellness Package</div>
+            <div class="package-desc">Health screening for infants and children</div>
+          </div>
+          <ul class="package-tests">
+            <li><i class="fas fa-check-circle"></i> Full Blood Count</li>
+            <li><i class="fas fa-check-circle"></i> Blood Group &amp; Genotype</li>
+            <li><i class="fas fa-check-circle"></i> Malaria Microscopy</li>
+            <li><i class="fas fa-check-circle"></i> Worm Infestation Screen</li>
+            <li><i class="fas fa-check-circle"></i> Stool Analysis</li>
+            <li><i class="fas fa-check-circle"></i> Urinalysis</li>
+            <li><i class="fas fa-check-circle"></i> Lead Level Screen</li>
+          </ul>
+          <div class="package-footer">
+            <a href="index.html#appointment" class="btn btn-primary btn-sm" style="width:100%;justify-content:center;">
+              <i class="fas fa-calendar-plus"></i> Book This Package
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA Banner -->
+      <div class="lab-cta-banner animate-on-scroll">
+        <div>
+          <h3>Need a Lab Test? Walk In or Book Ahead</h3>
+          <p>Our laboratory is open 7 days a week. Walk-ins are welcome. For urgent results or complex panels, calling ahead helps us prepare for you.</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px;flex-shrink:0;">
+          <a href="tel:08054435389" class="btn btn-white btn-lg"><i class="fas fa-phone"></i> Call Lab: 0805 443 5389</a>
+          <a href="index.html#appointment" class="btn btn-outline-white btn-lg"><i class="fas fa-calendar-plus"></i> Book Online</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <div class="footer-logo">
+              <div class="logo-icon"><i class="fas fa-heartbeat"></i></div>
+              <div class="logo-text"><strong>Brook Cherith</strong><span>Women &amp; Children Hospital</span></div>
+            </div>
+            <p>Providing compassionate, expert healthcare for women and children in Zaria.</p>
+            <div class="footer-social">
+              <a href="#" class="social-icon" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" class="social-icon" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+              <a href="#" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+              <a href="https://wa.me/2348054435389" class="social-icon" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i></a>
+            </div>
+          </div>
+          <div>
+            <h4 class="footer-heading">Quick Links</h4>
+            <ul class="footer-links">
+              <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+              <li><a href="doctors.html"><i class="fas fa-chevron-right"></i> Our Doctors</a></li>
+              <li><a href="laboratory.html"><i class="fas fa-chevron-right"></i> Laboratory</a></li>
+              <li><a href="blood-donation.html"><i class="fas fa-chevron-right"></i> Blood Donation</a></li>
+              <li><a href="index.html#appointment"><i class="fas fa-chevron-right"></i> Book Appointment</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="footer-heading">Lab Services</h4>
+            <ul class="footer-links">
+              <li><a href="#"><i class="fas fa-chevron-right"></i> Haematology</a></li>
+              <li><a href="#"><i class="fas fa-chevron-right"></i> Clinical Chemistry</a></li>
+              <li><a href="#"><i class="fas fa-chevron-right"></i> Microbiology</a></li>
+              <li><a href="#"><i class="fas fa-chevron-right"></i> Serology</a></li>
+              <li><a href="#"><i class="fas fa-chevron-right"></i> Pregnancy Tests</a></li>
+              <li><a href="#"><i class="fas fa-chevron-right"></i> Neonatal Tests</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="footer-heading">Contact</h4>
+            <div class="footer-contact-item">
+              <div class="footer-contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+              <div class="footer-contact-text">13/15 Tukur Tukur Road, Wusasa, Zaria</div>
+            </div>
+            <div class="footer-contact-item">
+              <div class="footer-contact-icon"><i class="fas fa-phone"></i></div>
+              <div class="footer-contact-text">
+                <a href="tel:08054435389">0805 443 5389</a><br>
+                <a href="tel:07036011674">0703 601 1674</a>
+              </div>
+            </div>
+            <div class="footer-contact-item">
+              <div class="footer-contact-icon"><i class="fas fa-clock"></i></div>
+              <div class="footer-contact-text">Lab Hours: Mon–Sat 7am–8pm<br>Emergency: 24/7</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;width:100%;">
+        <p>&copy; 2025 Brook Cherith Women &amp; Children Hospital. All rights reserved.</p>
+        <div class="footer-bottom-links"><a href="#">Privacy Policy</a><a href="#">Terms of Use</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="whatsapp-float">
+    <span class="whatsapp-tooltip">Chat on WhatsApp</span>
+    <a href="https://wa.me/2348054435389" target="_blank" rel="noopener noreferrer" class="whatsapp-btn" aria-label="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+  </div>
+  <button class="scroll-top" aria-label="Scroll to top"><i class="fas fa-chevron-up"></i></button>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

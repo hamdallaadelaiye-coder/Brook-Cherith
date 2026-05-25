@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Join Brook Cherith Hospital's blood donation campaign. Register to donate blood and help save lives of mothers and children in Zaria." />
+  <title>Blood Donation Campaign | Brook Cherith Women &amp; Children Hospital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏥</text></svg>" />
+
+  <style>
+    /* Blood donation page specific */
+    .blood-page-header {
+      background: linear-gradient(135deg, #B71C1C 0%, #C62828 40%, #E53935 100%);
+    }
+
+    .impact-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: 64px;
+      box-shadow: var(--shadow);
+    }
+
+    .impact-item {
+      background: var(--white);
+      padding: 28px 20px;
+      text-align: center;
+      transition: var(--transition);
+    }
+
+    .impact-item:hover { background: #FFEBEE; }
+    .impact-icon { font-size: 2rem; margin-bottom: 10px; }
+    .impact-num { font-size: 1.8rem; font-weight: 800; color: var(--red); font-family: 'Poppins', sans-serif; }
+    .impact-label { font-size: 0.78rem; color: var(--text-muted); margin-top: 4px; }
+
+    .blood-types-full {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin: 40px 0;
+    }
+
+    .blood-type-card {
+      background: var(--white);
+      border: 2px solid #FFCDD2;
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      text-align: center;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .blood-type-card:hover {
+      border-color: var(--red);
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(198, 40, 40, 0.12);
+    }
+
+    .blood-type-card.urgent { border-color: var(--red); background: #FFF5F5; }
+
+    .blood-type-card.urgent::before {
+      content: 'URGENT';
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--red);
+      color: var(--white);
+      font-size: 0.62rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 4px;
+      letter-spacing: 1px;
+    }
+
+    .blood-letter {
+      font-size: 3rem;
+      font-weight: 900;
+      color: var(--red);
+      font-family: 'Poppins', sans-serif;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .blood-compat {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+
+    .blood-availability {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .avail-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .avail-dot.low { background: var(--red); }
+    .avail-dot.medium { background: var(--gold); }
+    .avail-dot.good { background: var(--success); }
+    .avail-low { color: var(--red); }
+    .avail-medium { color: var(--gold); }
+    .avail-good { color: var(--success); }
+
+    /* Why donate */
+    .why-donate-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .why-donate-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 32px 24px;
+      border: 1.5px solid var(--border);
+      text-align: center;
+      transition: var(--transition);
+    }
+
+    .why-donate-card:hover {
+      border-color: #EF9A9A;
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .why-donate-icon {
+      width: 72px;
+      height: 72px;
+      background: #FFEBEE;
+      color: var(--red);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin: 0 auto 20px;
+    }
+
+    .why-donate-card h4 { margin-bottom: 10px; }
+    .why-donate-card p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.7; }
+
+    /* Registration Form */
+    .donation-form-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      box-shadow: var(--shadow-md);
+      border: 2px solid #FFCDD2;
+    }
+
+    .donation-form-card h3 {
+      color: var(--red);
+      margin-bottom: 8px;
+    }
+
+    .donation-form-card p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-bottom: 28px;
+    }
+
+    /* Facts section */
+    .facts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .fact-card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      transition: var(--transition);
+    }
+
+    .fact-card:hover {
+      background: rgba(255,255,255,0.12);
+    }
+
+    .fact-icon { font-size: 1.6rem; flex-shrink: 0; margin-top: 2px; }
+    .fact-card h5 { color: var(--white); margin-bottom: 6px; font-size: 0.95rem; }
+    .fact-card p { color: rgba(255,255,255,0.7); font-size: 0.82rem; line-height: 1.6; }
+
+    .pledge-banner {
+      background: linear-gradient(135deg, var(--red) 0%, #E53935 100%);
+      border-radius: var(--radius-lg);
+      padding: 56px 48px;
+      text-align: center;
+      color: var(--white);
+      margin-top: 64px;
+    }
+
+    .pledge-banner h2 { color: var(--white); margin-bottom: 16px; }
+    .pledge-banner p { color: rgba(255,255,255,0.85); max-width: 560px; margin: 0 auto 32px; font-size: 1.05rem; }
+
+    @media (max-width: 900px) {
+      .blood-types-full { grid-template-columns: repeat(4, 1fr); gap: 12px; }
+      .impact-bar { grid-template-columns: repeat(2, 1fr); }
+      .why-donate-grid { grid-template-columns: repeat(2, 1fr); }
+      .facts-grid { grid-template-columns: 1fr; }
+      .donation-form-card { padding: 28px 20px; }
+      .pledge-banner { padding: 40px 24px; }
+    }
+
+    @media (max-width: 600px) {
+      .blood-types-full { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+      .blood-letter { font-size: 2rem; }
+      .why-donate-grid { grid-template-columns: 1fr; }
+      .donation-steps { grid-template-columns: 1fr 1fr; }
+      .eligibility-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar" style="background:#B71C1C;">
+    <span><i class="fas fa-tint"></i> URGENT: We need blood donors today — call <a href="tel:08054435389">0805 443 5389</a></span>
+    <span><i class="fas fa-clock"></i> Blood Bank Open: Mon–Sat 7am–8pm</span>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="navbar-inner">
+        <a href="index.html" class="navbar-logo">
+          <div class="logo-icon"><i class="fas fa-heartbeat"></i></div>
+          <div class="logo-text"><strong>Brook Cherith</strong><span>Women &amp; Children Hospital</span></div>
+        </a>
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="index.html#about" class="nav-link">About</a></li>
+          <li><a href="index.html#services" class="nav-link">Services</a></li>
+          <li><a href="doctors.html" class="nav-link">Doctors</a></li>
+          <li><a href="laboratory.html" class="nav-link">Laboratory</a></li>
+          <li><a href="blood-donation.html" class="nav-link active">Blood Donation</a></li>
+          <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+        </ul>
+        <div class="navbar-actions">
+          <a href="tel:08054435389" class="nav-phone"><i class="fas fa-phone-alt"></i> 0805 443 5389</a>
+          <a href="#donate-form" class="btn btn-accent btn-sm"><i class="fas fa-tint"></i> Donate Blood</a>
+        </div>
+        <button class="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu">
+    <ul>
+      <li><a href="index.html" class="nav-link"><i class="fas fa-home" style="width:20px;color:var(--primary)"></i> Home</a></li>
+      <li><a href="index.html#about" class="nav-link"><i class="fas fa-hospital" style="width:20px;color:var(--primary)"></i> About Us</a></li>
+      <li><a href="index.html#services" class="nav-link"><i class="fas fa-stethoscope" style="width:20px;color:var(--primary)"></i> Services</a></li>
+      <li><a href="doctors.html" class="nav-link"><i class="fas fa-user-md" style="width:20px;color:var(--primary)"></i> Our Doctors</a></li>
+      <li><a href="laboratory.html" class="nav-link"><i class="fas fa-flask" style="width:20px;color:var(--primary)"></i> Laboratory</a></li>
+      <li><a href="blood-donation.html" class="nav-link"><i class="fas fa-tint" style="width:20px;color:var(--red)"></i> Blood Donation</a></li>
+      <li><a href="index.html#contact" class="nav-link"><i class="fas fa-phone" style="width:20px;color:var(--primary)"></i> Contact Us</a></li>
+    </ul>
+    <div class="mobile-menu-footer">
+      <a href="#donate-form" class="btn btn-red" style="width:100%;justify-content:center;"><i class="fas fa-tint"></i> Register to Donate</a>
+    </div>
+  </div>
+
+  <!-- Page Header -->
+  <div class="page-header blood-page-header">
+    <div class="container">
+      <div class="page-header-content">
+        <nav class="breadcrumb">
+          <a href="index.html">Home</a>
+          <i class="fas fa-chevron-right"></i>
+          <span>Blood Donation</span>
+        </nav>
+        <h1>🩸 Blood Donation Campaign</h1>
+        <p>Be a hero. Donate blood. Save a mother's life. Save a child's life. Every donation counts.</p>
+        <a href="#donate-form" class="btn btn-white btn-lg" style="margin-top:24px;">
+          <i class="fas fa-heart"></i> Register to Donate Now
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <section class="section">
+    <div class="container">
+
+      <!-- Impact Stats -->
+      <div class="impact-bar animate-on-scroll">
+        <div class="impact-item">
+          <div class="impact-icon">🩸</div>
+          <div class="impact-num"><span data-count="850">0</span>+</div>
+          <div class="impact-label">Donations This Year</div>
+        </div>
+        <div class="impact-item">
+          <div class="impact-icon">❤️</div>
+          <div class="impact-num"><span data-count="2500">0</span>+</div>
+          <div class="impact-label">Lives Saved</div>
+        </div>
+        <div class="impact-item">
+          <div class="impact-icon">🏥</div>
+          <div class="impact-num">8</div>
+          <div class="impact-label">Blood Types Needed</div>
+        </div>
+        <div class="impact-item">
+          <div class="impact-icon">⏱️</div>
+          <div class="impact-num">15 min</div>
+          <div class="impact-label">Donation Time</div>
+        </div>
+      </div>
+
+      <!-- Blood Types Needed -->
+      <div class="section-header animate-on-scroll">
+        <span class="section-tag" style="background:#FFCDD2;color:var(--red);"><i class="fas fa-tint"></i> Urgent Need</span>
+        <h2>Blood Types We Currently Need</h2>
+        <div class="divider" style="background:linear-gradient(90deg,var(--red),#EF5350);"></div>
+        <p>Our blood bank serves emergency obstetric and neonatal cases every day. Help us maintain a safe supply.</p>
+      </div>
+
+      <div class="blood-types-full animate-on-scroll">
+        <div class="blood-type-card urgent">
+          <div class="blood-letter">O−</div>
+          <div class="blood-compat">Universal Donor<br>All types can receive</div>
+          <div class="blood-availability"><span class="avail-dot low"></span><span class="avail-low">Critical Low</span></div>
+        </div>
+        <div class="blood-type-card urgent">
+          <div class="blood-letter">O+</div>
+          <div class="blood-compat">Most common blood type</div>
+          <div class="blood-availability"><span class="avail-dot low"></span><span class="avail-low">Critical Low</span></div>
+        </div>
+        <div class="blood-type-card urgent">
+          <div class="blood-letter">A−</div>
+          <div class="blood-compat">Can donate to A−, A+, AB−, AB+</div>
+          <div class="blood-availability"><span class="avail-dot low"></span><span class="avail-low">Very Low</span></div>
+        </div>
+        <div class="blood-type-card urgent">
+          <div class="blood-letter">B−</div>
+          <div class="blood-compat">Can donate to B−, B+, AB−, AB+</div>
+          <div class="blood-availability"><span class="avail-dot low"></span><span class="avail-low">Very Low</span></div>
+        </div>
+        <div class="blood-type-card">
+          <div class="blood-letter">A+</div>
+          <div class="blood-compat">Can donate to A+, AB+</div>
+          <div class="blood-availability"><span class="avail-dot medium"></span><span class="avail-medium">Low</span></div>
+        </div>
+        <div class="blood-type-card">
+          <div class="blood-letter">B+</div>
+          <div class="blood-compat">Can donate to B+, AB+</div>
+          <div class="blood-availability"><span class="avail-dot medium"></span><span class="avail-medium">Low</span></div>
+        </div>
+        <div class="blood-type-card">
+          <div class="blood-letter">AB+</div>
+          <div class="blood-compat">Universal Recipient</div>
+          <div class="blood-availability"><span class="avail-dot medium"></span><span class="avail-medium">Moderate</span></div>
+        </div>
+        <div class="blood-type-card">
+          <div class="blood-letter">AB−</div>
+          <div class="blood-compat">Can donate plasma to all types</div>
+          <div class="blood-availability"><span class="avail-dot medium"></span><span class="avail-medium">Moderate</span></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Why Donate -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <span class="section-tag" style="background:#FFCDD2;color:var(--red);"><i class="fas fa-heart"></i> Why Donate</span>
+        <h2>Why Your Donation Matters</h2>
+        <div class="divider" style="background:linear-gradient(90deg,var(--red),#EF5350);"></div>
+        <p>Blood donation is one of the most impactful acts of generosity. Here's why it matters at Brook Cherith.</p>
+      </div>
+
+      <div class="why-donate-grid">
+        <div class="why-donate-card animate-on-scroll">
+          <div class="why-donate-icon"><i class="fas fa-baby"></i></div>
+          <h4>Save Mothers in Labour</h4>
+          <p>Postpartum haemorrhage (PPH) is a leading cause of maternal death in Nigeria. Having blood available immediately can be the difference between life and death.</p>
+        </div>
+        <div class="why-donate-card animate-on-scroll">
+          <div class="why-donate-icon"><i class="fas fa-child"></i></div>
+          <h4>Protect Children</h4>
+          <p>Sickle cell crises, severe malaria anaemia, and surgical emergencies in children all require timely blood transfusions. Your donation directly saves young lives.</p>
+        </div>
+        <div class="why-donate-card animate-on-scroll">
+          <div class="why-donate-icon"><i class="fas fa-heart-pulse"></i></div>
+          <h4>It's Safe for You</h4>
+          <p>Donating blood is completely safe. New, sterile equipment is used every time. You cannot catch any disease by donating blood. Your body replenishes what you give within weeks.</p>
+        </div>
+        <div class="why-donate-card animate-on-scroll">
+          <div class="why-donate-icon"><i class="fas fa-sync-alt"></i></div>
+          <h4>Refreshes Your Blood</h4>
+          <p>Regular blood donation stimulates the production of new red blood cells. It can also reduce iron overload, lower blood pressure, and even improve your cardiovascular health.</p>
+        </div>
+        <div class="why-donate-card animate-on-scroll">
+          <div class="why-donate-icon"><i class="fas fa-users"></i></div>
+          <h4>Build Community</h4>
+          <p>Blood donation is an act of community solidarity. You are standing in the gap for your neighbour, your sister, your child's friend — people you may never meet.</p>
+        </div>
+        <div class="why-donate-card animate-on-scroll">
+          <div class="why-donate-icon"><i class="fas fa-shield-heart"></i></div>
+          <h4>Free Health Check</h4>
+          <p>Before every donation, we conduct a free mini health check — blood pressure, haemoglobin, HIV screening, and hepatitis B. You get peace of mind for free.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How to Donate -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <span class="section-tag" style="background:#FFCDD2;color:var(--red);"><i class="fas fa-list-ol"></i> Process</span>
+        <h2>How Blood Donation Works</h2>
+        <div class="divider" style="background:linear-gradient(90deg,var(--red),#EF5350);"></div>
+        <p>It takes just 15–30 minutes from registration to resting. Here's exactly what happens.</p>
+      </div>
+
+      <div class="donation-steps animate-on-scroll">
+        <div class="donation-step">
+          <div class="donation-step-icon"><i class="fas fa-clipboard-list"></i></div>
+          <h4>Register</h4>
+          <p>Fill a short questionnaire and show your ID. Walk-in or register online below.</p>
+        </div>
+        <div class="donation-step">
+          <div class="donation-step-icon"><i class="fas fa-stethoscope"></i></div>
+          <h4>Health Check</h4>
+          <p>Quick check of blood pressure, pulse, haemoglobin, and weight by our nurse.</p>
+        </div>
+        <div class="donation-step">
+          <div class="donation-step-icon"><i class="fas fa-tint"></i></div>
+          <h4>Donate</h4>
+          <p>About 450ml of blood is drawn over 8–10 minutes. Painless and safe.</p>
+        </div>
+        <div class="donation-step">
+          <div class="donation-step-icon"><i class="fas fa-cookie-bite"></i></div>
+          <h4>Rest &amp; Refresh</h4>
+          <p>Rest for 10–15 minutes and enjoy light refreshments provided by the hospital.</p>
+        </div>
+      </div>
+
+      <!-- Eligibility -->
+      <div class="section-header animate-on-scroll" style="margin-top:64px;">
+        <span class="section-tag" style="background:#FFCDD2;color:var(--red);"><i class="fas fa-clipboard-check"></i> Eligibility</span>
+        <h2>Who Can Donate?</h2>
+        <div class="divider" style="background:linear-gradient(90deg,var(--red),#EF5350);"></div>
+        <p>Most healthy adults can donate blood. Here are the basic eligibility criteria.</p>
+      </div>
+
+      <div class="eligibility-grid animate-on-scroll">
+        <div class="eligibility-card can">
+          <div class="eligibility-header">
+            <i class="fas fa-check-circle eligibility-icon-yes"></i>
+            <h4>You CAN Donate If:</h4>
+          </div>
+          <ul class="eligibility-list">
+            <li class="eligibility-item"><i class="fas fa-check-circle check-icon"></i><span>You are 18–65 years old</span></li>
+            <li class="eligibility-item"><i class="fas fa-check-circle check-icon"></i><span>You weigh at least 50 kg</span></li>
+            <li class="eligibility-item"><i class="fas fa-check-circle check-icon"></i><span>You are in good health and feeling well</span></li>
+            <li class="eligibility-item"><i class="fas fa-check-circle check-icon"></i><span>Your haemoglobin is ≥ 12.5 g/dL</span></li>
+            <li class="eligibility-item"><i class="fas fa-check-circle check-icon"></i><span>You last donated more than 3 months ago</span></li>
+            <li class="eligibility-item"><i class="fas fa-check-circle check-icon"></i><span>You have had no tattoo or piercing in the past 6 months</span></li>
+            <li class="eligibility-item"><i class="fas fa-check-circle check-icon"></i><span>You are not currently taking antibiotics</span></li>
+          </ul>
+        </div>
+
+        <div class="eligibility-card cannot">
+          <div class="eligibility-header">
+            <i class="fas fa-times-circle eligibility-icon-no"></i>
+            <h4>You CANNOT Donate If:</h4>
+          </div>
+          <ul class="eligibility-list">
+            <li class="eligibility-item"><i class="fas fa-times-circle cross-icon"></i><span>You are pregnant or breastfeeding</span></li>
+            <li class="eligibility-item"><i class="fas fa-times-circle cross-icon"></i><span>You are HIV positive or have Hepatitis B/C</span></li>
+            <li class="eligibility-item"><i class="fas fa-times-circle cross-icon"></i><span>You have had surgery in the past 6 months</span></li>
+            <li class="eligibility-item"><i class="fas fa-times-circle cross-icon"></i><span>You have a fever or active infection right now</span></li>
+            <li class="eligibility-item"><i class="fas fa-times-circle cross-icon"></i><span>You have sickle cell disease (SS genotype)</span></li>
+            <li class="eligibility-item"><i class="fas fa-times-circle cross-icon"></i><span>You received a blood transfusion in the past year</span></li>
+            <li class="eligibility-item"><i class="fas fa-times-circle cross-icon"></i><span>You are a newly diagnosed diabetic on insulin</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Facts Section (dark) -->
+  <section class="section section-dark">
+    <div class="container">
+      <div class="section-header animate-on-scroll" style="margin-bottom:48px;">
+        <span class="section-tag" style="background:rgba(255,255,255,0.12);color:#fff;"><i class="fas fa-lightbulb"></i> Did You Know?</span>
+        <h2 class="text-white">Important Facts About Blood Donation</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="facts-grid animate-on-scroll">
+        <div class="fact-card">
+          <span class="fact-icon">🩸</span>
+          <div>
+            <h5>Blood Can't Be Manufactured</h5>
+            <p>Human blood cannot be made in a factory. It can only come from voluntary donors. Without donors, there is no blood supply — it's that simple.</p>
+          </div>
+        </div>
+        <div class="fact-card">
+          <span class="fact-icon">⏳</span>
+          <div>
+            <h5>Blood Has a Short Shelf Life</h5>
+            <p>Red blood cells only last 42 days. Platelets last just 5 days. This means we need a constant, regular supply of fresh donations — not just one-time drives.</p>
+          </div>
+        </div>
+        <div class="fact-card">
+          <span class="fact-icon">💪</span>
+          <div>
+            <h5>Your Body Recovers Fast</h5>
+            <p>Plasma is replaced within 24–48 hours. Red blood cells are fully replaced within 4–6 weeks. You can safely donate whole blood every 3 months.</p>
+          </div>
+        </div>
+        <div class="fact-card">
+          <span class="fact-icon">👶</span>
+          <div>
+            <h5>Newborns Need Blood Too</h5>
+            <p>Premature and sick newborns often require small but frequent transfusions for anaemia or jaundice. Paediatric patients are among the most vulnerable recipients.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Donation Registration Form -->
+  <section class="section section-alt" id="donate-form">
+    <div class="container">
+      <div style="display:grid;grid-template-columns:1fr 1.4fr;gap:64px;align-items:start;">
+
+        <!-- Info Side -->
+        <div class="animate-on-scroll">
+          <span class="section-tag" style="background:#FFCDD2;color:var(--red);"><i class="fas fa-hand-holding-heart"></i> Register to Donate</span>
+          <h2 style="margin-bottom:16px;">Become a Blood Donor Today</h2>
+          <div class="divider" style="margin:0 0 20px;background:linear-gradient(90deg,var(--red),#EF5350);"></div>
+          <p style="color:var(--text-muted);line-height:1.8;margin-bottom:24px;">
+            Fill in the form to register as a blood donor at Brook Cherith Women and Children Hospital. Our team will contact you to schedule your donation visit at a time convenient for you.
+          </p>
+
+          <div style="background:#FFEBEE;border-radius:var(--radius);padding:24px;border-left:4px solid var(--red);margin-bottom:24px;">
+            <h5 style="color:var(--red);margin-bottom:8px;"><i class="fas fa-info-circle"></i> Before You Come, Please:</h5>
+            <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;">
+              <li style="font-size:0.88rem;color:var(--text-muted);display:flex;gap:8px;"><i class="fas fa-check" style="color:var(--success);margin-top:2px;"></i> Drink plenty of water (at least 500ml)</li>
+              <li style="font-size:0.88rem;color:var(--text-muted);display:flex;gap:8px;"><i class="fas fa-check" style="color:var(--success);margin-top:2px;"></i> Eat a light, healthy meal before donating</li>
+              <li style="font-size:0.88rem;color:var(--text-muted);display:flex;gap:8px;"><i class="fas fa-check" style="color:var(--success);margin-top:2px;"></i> Wear a top with sleeves that roll up easily</li>
+              <li style="font-size:0.88rem;color:var(--text-muted);display:flex;gap:8px;"><i class="fas fa-check" style="color:var(--success);margin-top:2px;"></i> Bring a valid ID card</li>
+              <li style="font-size:0.88rem;color:var(--text-muted);display:flex;gap:8px;"><i class="fas fa-check" style="color:var(--success);margin-top:2px;"></i> Get a good night's sleep beforehand</li>
+            </ul>
+          </div>
+
+          <div class="contact-item" style="border-color:#FFCDD2;">
+            <div class="contact-icon" style="background:#FFEBEE;color:var(--red);"><i class="fas fa-phone"></i></div>
+            <div class="contact-text">
+              <strong>Blood Bank Enquiries</strong>
+              <span><a href="tel:08054435389">0805 443 5389</a> | <a href="tel:07036011674">0703 601 1674</a></span>
+            </div>
+          </div>
+          <div class="contact-item" style="border-color:#FFCDD2;">
+            <div class="contact-icon" style="background:#FFEBEE;color:var(--red);"><i class="fas fa-clock"></i></div>
+            <div class="contact-text">
+              <strong>Blood Donation Hours</strong>
+              <span>Monday – Saturday: 7:00am – 8:00pm<br>Sundays: By appointment only</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Side -->
+        <div class="animate-on-scroll">
+          <div class="donation-form-card">
+            <h3><i class="fas fa-tint" style="margin-right:8px;"></i>Donor Registration Form</h3>
+            <p>Register below and we'll contact you within 24 hours to confirm your donation appointment.</p>
+
+            <div class="form-success" id="donationSuccess" role="alert">
+              <i class="fas fa-check-circle" style="font-size:1.2rem;color:var(--success);"></i>
+              <span><strong>Thank you for registering!</strong> You're a hero. Our blood bank team will call you within 24 hours to confirm your appointment.</span>
+            </div>
+
+            <form id="donationForm" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="d-fname">First Name <span>*</span></label>
+                  <input type="text" id="d-fname" name="First Name" placeholder="Enter first name" required />
+                </div>
+                <div class="form-group">
+                  <label for="d-lname">Last Name <span>*</span></label>
+                  <input type="text" id="d-lname" name="Last Name" placeholder="Enter last name" required />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="d-phone">Phone Number <span>*</span></label>
+                  <input type="tel" id="d-phone" name="Phone" placeholder="080XXXXXXXX" required />
+                </div>
+                <div class="form-group">
+                  <label for="d-age">Age <span>*</span></label>
+                  <input type="number" id="d-age" name="Age" placeholder="e.g. 28" min="18" max="65" required />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="d-gender">Gender <span>*</span></label>
+                  <select id="d-gender" name="Gender" required>
+                    <option value="">-- Select --</option>
+                    <option>Male</option>
+                    <option>Female</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="d-blood">Blood Group (if known)</label>
+                  <select id="d-blood" name="Blood Group">
+                    <option value="">-- I don't know --</option>
+                    <option>A+</option><option>A−</option>
+                    <option>B+</option><option>B−</option>
+                    <option>O+</option><option>O−</option>
+                    <option>AB+</option><option>AB−</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="d-donated">Have you donated before?</label>
+                  <select id="d-donated" name="Previous Donation">
+                    <option value="">-- Select --</option>
+                    <option>Yes — regularly</option>
+                    <option>Yes — once or twice</option>
+                    <option>No — first time</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="d-date">Preferred Donation Date</label>
+                  <input type="date" id="d-date" name="Preferred Date" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="d-address">Residential Area / Address</label>
+                <input type="text" id="d-address" name="Address" placeholder="e.g. Wusasa, Zaria" />
+              </div>
+
+              <div class="form-group">
+                <label style="display:flex;gap:12px;align-items:flex-start;cursor:pointer;font-weight:400;">
+                  <input type="checkbox" id="d-consent" name="Consent" required style="width:auto;margin-top:3px;" />
+                  <span style="font-size:0.85rem;color:var(--text-muted);">I confirm that I am in good health, meet the basic eligibility criteria, and voluntarily agree to donate blood at Brook Cherith Hospital. <span style="color:var(--red);">*</span></span>
+                </label>
+              </div>
+
+              <button type="submit" class="btn btn-red btn-lg" style="width:100%;justify-content:center;">
+                <i class="fas fa-heart"></i> Register as a Blood Donor
+              </button>
+
+              <p style="font-size:0.78rem;color:var(--text-muted);text-align:center;margin-top:12px;">
+                <i class="fas fa-lock"></i> Your information is private and will only be used by our blood bank team.
+              </p>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Pledge Banner -->
+  <section class="section">
+    <div class="container">
+      <div class="pledge-banner animate-on-scroll">
+        <span style="font-size:3rem;display:block;margin-bottom:16px;" aria-hidden="true">🩸❤️</span>
+        <h2>Every Drop Counts. Every Donor Matters.</h2>
+        <p>"The greatest gift you can give is the gift of life. Donate blood today and let your blood flow through the veins of someone who needs it most."</p>
+        <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+          <a href="#donate-form" class="btn btn-white btn-lg"><i class="fas fa-clipboard-list"></i> Register Now</a>
+          <a href="tel:08054435389" class="btn btn-outline-white btn-lg"><i class="fas fa-phone"></i> Call the Blood Bank</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <div class="footer-logo">
+              <div class="logo-icon"><i class="fas fa-heartbeat"></i></div>
+              <div class="logo-text"><strong>Brook Cherith</strong><span>Women &amp; Children Hospital</span></div>
+            </div>
+            <p>Providing compassionate, expert healthcare for women and children in Zaria.</p>
+            <div class="footer-social">
+              <a href="#" class="social-icon" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" class="social-icon" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+              <a href="#" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+              <a href="https://wa.me/2348054435389" class="social-icon" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i></a>
+            </div>
+          </div>
+          <div>
+            <h4 class="footer-heading">Quick Links</h4>
+            <ul class="footer-links">
+              <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+              <li><a href="doctors.html"><i class="fas fa-chevron-right"></i> Our Doctors</a></li>
+              <li><a href="laboratory.html"><i class="fas fa-chevron-right"></i> Laboratory</a></li>
+              <li><a href="blood-donation.html"><i class="fas fa-chevron-right"></i> Blood Donation</a></li>
+              <li><a href="index.html#appointment"><i class="fas fa-chevron-right"></i> Book Appointment</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="footer-heading">Blood Donation</h4>
+            <ul class="footer-links">
+              <li><a href="#"><i class="fas fa-chevron-right"></i> Why Donate?</a></li>
+              <li><a href="#"><i class="fas fa-chevron-right"></i> Eligibility Criteria</a></li>
+              <li><a href="#"><i class="fas fa-chevron-right"></i> Donation Process</a></li>
+              <li><a href="#"><i class="fas fa-chevron-right"></i> Blood Types</a></li>
+              <li><a href="#donate-form"><i class="fas fa-chevron-right"></i> Register to Donate</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="footer-heading">Contact</h4>
+            <div class="footer-contact-item">
+              <div class="footer-contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+              <div class="footer-contact-text">13/15 Tukur Tukur Road, Wusasa, Zaria</div>
+            </div>
+            <div class="footer-contact-item">
+              <div class="footer-contact-icon"><i class="fas fa-phone"></i></div>
+              <div class="footer-contact-text">
+                <a href="tel:08054435389">0805 443 5389</a><br>
+                <a href="tel:07036011674">0703 601 1674</a>
+              </div>
+            </div>
+            <div class="footer-contact-item">
+              <div class="footer-contact-icon"><i class="fas fa-envelope"></i></div>
+              <div class="footer-contact-text"><a href="mailto:brookcherithzaria@gmail.com">brookcherithzaria@gmail.com</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;width:100%;">
+        <p>&copy; 2025 Brook Cherith Women &amp; Children Hospital. All rights reserved.</p>
+        <div class="footer-bottom-links"><a href="#">Privacy Policy</a><a href="#">Terms of Use</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="whatsapp-float">
+    <span class="whatsapp-tooltip">Chat on WhatsApp</span>
+    <a href="https://wa.me/2348054435389" target="_blank" rel="noopener noreferrer" class="whatsapp-btn" aria-label="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+  </div>
+  <button class="scroll-top" aria-label="Scroll to top"><i class="fas fa-chevron-up"></i></button>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
